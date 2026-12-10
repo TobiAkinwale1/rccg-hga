@@ -13,6 +13,11 @@ ADDR = '2021 Lord Baltimore Drive, Windsor Mill, MD 21244'
 PHONE = '410-944-3323'
 FAX = '410-944-3324'
 GIVE = 'https://higher.vomoz.net/higher/vxqgive/'
+# Prayer and Contact forms are emailed through FormSubmit (formsubmit.co, no account needed).
+# Set the inbox here. The first message sends a one-time activation email to it; after activating,
+# FormSubmit gives a random alias (e.g. 'a1b2c3...') that can replace the address so it isn't visible in the page code.
+FORM_EMAIL = 'admin@rccghigherground.org'
+FORM_ENDPOINT = f'https://formsubmit.co/ajax/{FORM_EMAIL}' if FORM_EMAIL else ''
 FB = 'https://www.facebook.com/HigherGroundAssemblyBaltimore/'
 YT = 'https://www.youtube.com/channel/UCnZIMNOOp8fYKGvZ20CaFwA/videos'
 IG = 'https://www.instagram.com/rccg_hga/'
@@ -185,7 +190,7 @@ def initials(name):
     parts = [x for x in re.split(r'[\s-]+', n) if x]
     return (parts[0][0] + parts[-1][0]).upper()
 
-def form(fields, button, note=''):
+def form(fields, button, note='', subject='Website message', thanks='Thank you — we received your message.'):
     f = []
     for kind, name, label, req in fields:
         r = ' required' if req else ''
@@ -194,7 +199,10 @@ def form(fields, button, note=''):
             f.append(f'<label class="full"><span>{label}{star}</span><textarea name="{name}" rows="5"{r}></textarea></label>')
         else:
             f.append(f'<label><span>{label}{star}</span><input type="{kind}" name="{name}"{r}></label>')
-    return f'''<form class="form" data-static-form>
+    hidden = (f'<input type="hidden" name="_subject" value="{e(subject)} · Higher Ground website">'
+              '<input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">'
+              '<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">')
+    return f'''<form class="form" data-static-form data-endpoint="{FORM_ENDPOINT}" data-thanks="{e(thanks)}">{hidden}
   {''.join(f)}
   <div class="full form-foot"><button class="btn btn-ink" type="submit">{button}</button><p class="form-status" role="status"></p></div>
   {f'<p class="full form-note">{note}</p>' if note else ''}
@@ -385,7 +393,7 @@ page('get-involved.html', 'Get Involved', involved, 'Get Involved')
 
 
 prayer = hero('Prayer request', 'We would be honoured to pray with you', 'Share your request and our prayer team will stand with you in faith.', 'img/prayer-hand.jpg') + f'''
-<section class="section"><div class="wrap form-wrap narrow">{form([('text','name','Name',True),('email','email','Email',True),('tel','phone','Phone',False),('textarea','request','Prayer request',True)], 'Send prayer request', 'Your request is kept between you and the pastoral team.')}</div></section>
+<section class="section"><div class="wrap form-wrap narrow">{form([('text','name','Name',True),('email','email','Email',True),('tel','phone','Phone',False),('textarea','request','Prayer request',True)], 'Send prayer request', 'Your request is kept between you and the pastoral team.', subject='Prayer request', thanks='Thank you — we received your prayer request and will be praying with you.')}</div></section>
 <section class="section tint"><div class="wrap">
   <div class="prayer-box"><p class="kicker">New to faith? A prayer to receive Christ</p><p class="prayer">Lord, thank you for loving me and coming to earth to show us the way. I believe You died to pay for my sin and you were raised from the dead to give me eternal life. I want to turn from my sin and place my faith in You right now. Please come into my life and be my Savior and Lord. Show me how to live and help me to follow You always. In Your name I pray. Amen.</p>
   <p class="fine">Prayed this for the first time? Tell us in the form above — we would love to celebrate with you and help you take your next steps.</p></div>
@@ -410,7 +418,7 @@ contact = hero('Contact', 'We would love to hear from you') + f'''
     <div><p class="kicker">Fax</p><p>{FAX}</p></div>
     <div><p class="kicker">Follow</p><div class="socials dark"><a href="{FB}" aria-label="Facebook" target="_blank" rel="noopener">{SVG['fb']}</a><a href="{YT}" aria-label="YouTube" target="_blank" rel="noopener">{SVG['yt']}</a><a href="{IG}" aria-label="Instagram" target="_blank" rel="noopener">{SVG['ig']}</a></div></div>
   </div>
-  <div class="form-wrap">{form([('text','name','Name',True),('email','email','Email',True),('tel','phone','Phone',True),('textarea','message','Message',True)], 'Send message')}</div>
+  <div class="form-wrap">{form([('text','name','Name',True),('email','email','Email',True),('tel','phone','Phone',True),('textarea','message','Message',True)], 'Send message', subject='Contact message', thanks='Thank you — we received your message and will be in touch soon.')}</div>
 </div></section>'''
 page('contact.html', 'Contact', contact, 'Contact')
 

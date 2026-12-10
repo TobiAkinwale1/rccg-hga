@@ -666,3 +666,9 @@ body.leaving{opacity:0;transition:opacity .35s ease}
 .home-hero .next-svc{margin-bottom:22px}
 /* calm the busy crowd photo behind the hero: soft focus + a deeper, even wash */
 .hero-bg{filter:blur(7px) saturate(.85);background:radial-gradient(55% 45% at 82% 100%,rgba(var(--violet),.30),transparent 70%),radial-gradient(40% 40% at 0% 8%,rgba(var(--plum),.32),transparent 70%),radial-gradient(65% 60% at 50% 50%,rgba(8,4,16,.62),rgba(8,4,16,.38) 80%),linear-gradient(0deg,#000 4%,rgba(0,0,0,.5) 40%,rgba(0,0,0,.62)),var(--bg) center/cover}
+/* form states + hidden spam trap */
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-status[data-kind=ok]{color:#7ee2a8}
+.form-status[data-kind=error]{color:#ff9a9a}
+.light .form-status[data-kind=ok]{color:#16794a}.light .form-status[data-kind=error]{color:#b42318}
+.form button[disabled]{opacity:.6;cursor:wait}

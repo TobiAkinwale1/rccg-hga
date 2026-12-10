@@ -20,14 +20,24 @@
   });
   document.addEventListener('click', function () { $$('.has-sub.open').forEach(function (o) { o.classList.remove('open'); }); });
 
-  /* ---------- static forms ---------- */
+  /* ---------- forms: sent by email through FormSubmit (endpoint set in build.py, FORM_EMAIL) ---------- */
   $$('form[data-static-form]').forEach(function (f) {
     f.addEventListener('submit', function (ev) {
-      if (f.getAttribute('action')) return;
       ev.preventDefault();
-      var s = f.querySelector('.form-status');
-      if (s) s.textContent = 'Thank you! (This form still needs to be connected to an email or form service.)';
-      f.reset();
+      var s = f.querySelector('.form-status'), btn = f.querySelector('button[type=submit]');
+      var say = function (msg, kind) { if (s) { s.textContent = msg; s.dataset.kind = kind || ''; } };
+      var endpoint = f.dataset.endpoint;
+      if (!endpoint) { say('This form isn\'t connected yet. Please call the church office at 410-944-3323.', 'error'); return; }
+      var data = {};
+      new FormData(f).forEach(function (v, k) { data[k] = v; });
+      if (data._honey) return;                        /* spam bot filled the hidden field */
+      btn && (btn.disabled = true);
+      say('Sending…');
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'failed'); }); })
+        .then(function () { say(f.dataset.thanks || 'Thank you — we received your message.', 'ok'); f.reset(); })
+        .catch(function () { say('Sorry, that didn\'t send. Please try again, or call the church office at 410-944-3323.', 'error'); })
+        .then(function () { btn && (btn.disabled = false); });
     });
   });
 
