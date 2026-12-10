@@ -1,0 +1,2 @@
+- Regenerate the site after content edits with `python3 extract.py pages.json && python3 build.py`.
+- Change service times by editing the `SVC` list in `site/assets/site.js`.
