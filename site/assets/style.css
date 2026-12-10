@@ -650,3 +650,19 @@ body.leaving{opacity:0;transition:opacity .35s ease}
 .light .pastors-teaser p{color:#4a4a4a}
 .light .pt-photos img{background:#e8e4ee}
 .page-hero.has-img{background-position:center 30%}
+
+/* ===== Centred homepage hero ===== */
+.home-hero{align-items:center;text-align:center;padding:150px 0 110px}
+.home-hero>.wrap{display:flex;flex-direction:column;align-items:center}
+.home-hero .split-lines{align-items:center}
+.hero-foot{flex-direction:column;align-items:center;gap:26px}
+.hero-foot .lede{max-width:46ch}
+.hero-foot .cta-row{justify-content:center}
+/* darken the centre (behind the text) instead of the left edge */
+.hero-bg{background:radial-gradient(55% 45% at 82% 100%,rgba(var(--violet),.28),transparent 70%),radial-gradient(40% 40% at 0% 8%,rgba(var(--plum),.30),transparent 70%),radial-gradient(60% 55% at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,.2) 75%),linear-gradient(0deg,#000 4%,rgba(0,0,0,.45) 40%,rgba(0,0,0,.6)),var(--bg) center/cover}
+@media (max-width:1100px){.hero-foot{align-items:center}}
+.home-hero{padding:120px 0 90px}
+.home-hero h1{font-size:clamp(3rem,7.6vw,7.4rem);margin-bottom:.3em}
+.home-hero .next-svc{margin-bottom:22px}
+/* calm the busy crowd photo behind the hero: soft focus + a deeper, even wash */
+.hero-bg{filter:blur(7px) saturate(.85);background:radial-gradient(55% 45% at 82% 100%,rgba(var(--violet),.30),transparent 70%),radial-gradient(40% 40% at 0% 8%,rgba(var(--plum),.32),transparent 70%),radial-gradient(65% 60% at 50% 50%,rgba(8,4,16,.62),rgba(8,4,16,.38) 80%),linear-gradient(0deg,#000 4%,rgba(0,0,0,.5) 40%,rgba(0,0,0,.62)),var(--bg) center/cover}
