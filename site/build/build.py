@@ -104,7 +104,7 @@ def page(fn, title, content, active='', desc='RCCG Higher Ground Assembly, Balti
   <div class="wrap header-inner">
     <a class="brand" href="{r}index.html" aria-label="RCCG Higher Ground Assembly home">
       <img src="{r}{LOGO}" alt="" width="76" height="34">
-      <span><strong>Higher Ground</strong><small>RCCG · Assembly</small></span>
+      <span><strong>Higher Ground Assembly</strong></span>
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span><b class="sr">Menu</b></button>
     <nav id="nav" class="nav" aria-label="Main"><ul>{nav}</ul>
