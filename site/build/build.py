@@ -82,6 +82,8 @@ def page(fn, title, content, active='', desc='RCCG Higher Ground Assembly, Balti
             ext = href.startswith('http')
             items.append(f'<li><a href="{href if ext else r + href}"{cls}{EXT if ext else ""}>{label}</a></li>')
     nav = ''.join(items)
+    # every photo in the page body gets the shared purple tint (header/footer logos are outside `content`)
+    content = re.sub(r'(<img\b[^>]*>)', r'<span class="pmask">\1</span>', content)
     doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
