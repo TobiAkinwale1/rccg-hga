@@ -30,7 +30,7 @@ def ig_rail(n=8, compact=False, light=True):
   <div class="wrap ig-head reveal">
     <div><p class="kicker">On Instagram · 1,500+ posts</p><h2>Follow along<br><em>@rccg_hga</em></h2></div>
     <div class="ig-side"><p>Sermon clips, service moments and what's coming up at Higher Ground.</p>
-      <div class="cta-row"><a class="btn btn-gold" href="{IG}" target="_blank" rel="noopener">Follow on Instagram</a></div>
+      <div class="cta-row"><a class="btn btn-primary" href="{IG}" target="_blank" rel="noopener">Follow on Instagram</a></div>
       <div class="rail-nav"><button class="rail-btn" data-rail="-1" aria-label="Previous posts">&larr;</button><button class="rail-btn" data-rail="1" aria-label="Next posts">&rarr;</button></div></div>
   </div>
   <div class="ig-rail" data-rail-track tabindex="0" aria-label="Latest Instagram posts">{tiles}</div>
@@ -92,13 +92,12 @@ def page(fn, title, content, active='', desc='RCCG Higher Ground Assembly, Balti
 <link rel="icon" type="image/png" sizes="32x32" href="{r}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}assets/style.css">
 </head>
 <body>
 <svg class="sr-only" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><filter id="hga-grade" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0.88"/><feComponentTransfer><feFuncR type="table" tableValues="0.025 1"/><feFuncG type="table" tableValues="0.005 0.985"/><feFuncB type="table" tableValues="0.065 1"/></feComponentTransfer></filter></svg>
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"></div><div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="{r}index.html" aria-label="RCCG Higher Ground Assembly home">
@@ -107,7 +106,7 @@ def page(fn, title, content, active='', desc='RCCG Higher Ground Assembly, Balti
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span><b class="sr">Menu</b></button>
     <nav id="nav" class="nav" aria-label="Main"><ul>{nav}</ul>
-      <a class="btn btn-gold nav-give" href="{r}give.html">Give</a>
+      <a class="btn btn-primary nav-give" href="{r}give.html">Give</a>
     </nav>
   </div>
 </header>
@@ -125,7 +124,7 @@ def page(fn, title, content, active='', desc='RCCG Higher Ground Assembly, Balti
           <div><dt>Address</dt><dd>{ADDR}</dd></div>
           <div><dt>Phone</dt><dd><a href="tel:{PHONE}">{PHONE}</a></dd></div>
         </dl>
-        <div class="cta-row"><a class="btn btn-gold" href="{DIRS}" target="_blank" rel="noopener">Get directions</a><a class="btn btn-ghost" href="{r}contact.html">Contact us</a></div>
+        <div class="cta-row"><a class="btn btn-primary" href="{DIRS}" target="_blank" rel="noopener">Get directions</a><a class="btn btn-outline" href="{r}contact.html">Contact us</a></div>
       </div>
       <div class="map"><iframe title="Map to RCCG Higher Ground Assembly" src="{MAP}" loading="lazy"></iframe></div>
     </div>
@@ -177,10 +176,11 @@ def page(fn, title, content, active='', desc='RCCG Higher Ground Assembly, Balti
     open(path, 'w').write(doc)
 
 def hero(kicker, title, sub='', img=None):
-    bg = f' style="--bg:url(\'{img}\')"' if img else ''
-    cls = 'page-hero has-img' if img else 'page-hero'
+    # kicker kept in the signature for the callers, but no longer shown (calmer heroes)
     s = f'<p class="lede">{sub}</p>' if sub else ''
-    return f'<section class="{cls}"{bg}><div class="wrap"><p class="kicker">{kicker}</p><h1>{title}</h1>{s}</div></section>'
+    photo = f'<figure class="hero-photo"><img src="assets/{img}" alt="" fetchpriority="high"></figure>' if img else ''
+    cls = 'page-hero has-img on-dark' if img else 'page-hero on-dark'
+    return f'<section class="{cls}"><div class="wrap hero-grid"><div class="hero-copy"><h1>{title}</h1>{s}</div>{photo}</div></section>'
 
 def paras(text):
     return ''.join(f'<p>{e(p)}</p>' for p in text)
@@ -204,55 +204,46 @@ def form(fields, button, note='', subject='Website message', thanks='Thank you �
               '<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">')
     return f'''<form class="form" data-static-form data-endpoint="{FORM_ENDPOINT}" data-thanks="{e(thanks)}">{hidden}
   {''.join(f)}
-  <div class="full form-foot"><button class="btn btn-ink" type="submit">{button}</button><p class="form-status" role="status"></p></div>
+  <div class="full form-foot"><button class="btn btn-primary" type="submit">{button}</button><p class="form-status" role="status"></p></div>
   {f'<p class="full form-note">{note}</p>' if note else ''}
 </form>'''
 
 # ---------------- HOME ----------------
 min_by = {m['slug']: m for m in C['ministries']}
 home = f'''
-<section class="home-hero" style="--bg:url('{HERO}')">
-  <div class="hero-bg" aria-hidden="true"></div><div class="hero-light" aria-hidden="true"></div>
+<section class="hero on-dark">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Pressing forward. Making potentials real.</h1>
+      <p class="lede">A praying, worshipping family of all nations in Baltimore. Come as you are and find a home for yourself and your family.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="services.html">Plan your visit</a><a class="btn btn-outline" href="{YT}" target="_blank" rel="noopener">Watch online</a></div>
+    </div>
+    <figure class="hero-photo"><img src="assets/img/praise-team-joy.jpg" alt="A worship leader smiling as she sings on stage at Higher Ground" fetchpriority="high"></figure>
+  </div>
+</section>
+
+<section class="section">
   <div class="wrap">
-    <div class="next-svc" data-countdown><span class="live-pill"><i></i><b data-cd-label>Next service</b></span><span data-cd-time>Sunday · 8:30 AM</span><span class="cd" data-cd-left></span></div>
-    <h1 class="split-lines" aria-label="Pressing forward. Making potentials real."><span class="ln"><span>Pressing</span></span><span class="ln"><span>forward.</span></span><span class="ln o"><span>Making</span></span><span class="ln o"><span>potentials real.</span></span></h1>
-    <div class="hero-foot">
-      <p class="lede hero-in">A praying, worshipping family of all nations. Come as you are and find a home for yourself and your family.</p>
-      <div class="cta-row hero-in"><a class="btn btn-gold" href="services.html">Plan your visit</a><a class="btn btn-ghost" href="{YT}" target="_blank" rel="noopener">Watch live</a></div>
-    </div>
-  </div>
-  <a class="scroll-cue" href="#intro" aria-label="Scroll down"><span></span></a>
-</section>
-<section class="section light" id="intro">
-  <div class="wrap split reveal">
-    <div class="split-media parallax"><img src="assets/img/leaders-stage.jpg" alt="Pastors and leaders on stage at Higher Ground Assembly" loading="lazy"></div>
-    <div>
-      <p class="kicker">Who we are</p>
-      <h2>Consumed by the pursuit of God.</h2>
-      <p>Higher Ground Assembly began on Sunday, October 3, 2004, in the cafeteria of Deep Creek Middle School in Essex, Maryland. Today we are a flagship parish of the Redeemed Christian Church of God in the United States, and the Lord has planted new parishes from us in Maryland and North Carolina.</p>
-      <ul class="ticks">
-        <li>A praying and worshipping church</li>
-        <li>A church with very strong family values</li>
-        <li>Identifying and releasing the gifts within each person</li>
-        <li>A church of all nations where everyone belongs</li>
-      </ul>
-      <a class="link" href="about.html">Read our story {SVG['arrow']}</a>
+    <div class="center-head reveal"><h2>Find your next step</h2><p>Wherever you are in your journey, there's a place for you at Higher Ground.</p></div>
+    <div class="steps-grid reveal">
+      <a class="step" href="prayer.html"><span class="step-ico ico-amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></svg></span><div><h3>Ask for prayer</h3><p>We'd love to pray with you.</p></div></a>
+      <a class="step" href="get-involved.html"><span class="step-ico ico-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.4 2.7-5.3 6-5.3s6 1.9 6 5.3"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.4 14.3c2.7.2 4.6 1.8 4.6 4.7"/></svg></span><div><h3>Get involved</h3><p>Find a ministry or team to grow and serve with.</p></div></a>
+      <a class="step" href="services.html"><span class="step-ico ico-teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.4"/></svg></span><div><h3>Plan your visit</h3><p>Service times, directions and what to expect.</p></div></a>
     </div>
   </div>
 </section>
 
-<section class="worship-mosaic">
-  <div class="wrap wm-head reveal">
-    <div><p class="kicker">Sundays at Higher Ground</p><h2>Worship that <em>moves</em> us</h2></div>
-    <div class="wm-side"><p>Live music, heartfelt praise and a family of all nations. Come as you are.</p>
-      <a class="btn btn-gold" href="services.html">Plan your visit</a></div>
+<section class="band on-dark" style="--bg:url('img/worship-hand-raised.jpg')">
+  <div class="wrap band-copy reveal">
+    <h2>Higher Ground, wherever you are.</h2>
+    <p>Can't be with us in person? Join our services live on YouTube and worship with the family from anywhere.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="{YT}" target="_blank" rel="noopener">Watch online</a></div>
   </div>
-  <div class="wm-row"><figure class="wm-tile"><img src="assets/img/praise-team-joy.jpg" alt="Praise team member smiling on stage during worship" loading="lazy"></figure><figure class="wm-tile"><img src="assets/img/saxophone.jpg" alt="Saxophonist playing during worship" loading="lazy"></figure><figure class="wm-tile"><img src="assets/img/worship-hand-raised.jpg" alt="Worshipper with her hand raised" loading="lazy"></figure><figure class="wm-tile"><img src="assets/img/worship-host.jpg" alt="Worship host smiling on stage" loading="lazy"></figure><figure class="wm-tile"><img src="assets/img/worship-leader-point.jpg" alt="Worship leader pointing upward as she sings" loading="lazy"></figure></div>
 </section>
 
-<section class="section light">
+<section class="section soft">
   <div class="wrap pastors-teaser reveal">
-    <div class="pt-photos" data-depth>
+    <div class="pt-photos">
       <img src="{U}2024/10/Pastor.jpg" alt="Pastor Ayoola Olulana" loading="lazy">
       <img src="{U}2024/10/Pastor-Remi.jpg" alt="Pastor Remi Olulana" loading="lazy">
     </div>
@@ -260,11 +251,20 @@ home = f'''
       <p class="kicker">Our pastors</p>
       <h2>Pastors Ayo &amp; Remi Olulana</h2>
       <p>Pastor Ayo leads this generation with a practical message of holiness, hope, healing and forgiveness. He is the regional pastor of Region Eight of RCCG North America and Special Assistant to the Continental Overseer. Pastor Remi co-pastors Higher Ground and convenes <em>Mothers Pray</em>, an annual global prayer conference.</p>
-      <a class="btn btn-ink" href="pastors.html">Meet our pastors</a>
+      <div class="cta-row"><a class="btn btn-primary" href="pastors.html">Meet our pastors</a></div>
     </div>
   </div>
 </section>
-{ig_rail(6, compact=True, light=False)}'''
+
+<section class="band left on-dark" style="--bg:url('img/leaders-stage.jpg')">
+  <div class="wrap">
+    <div class="band-copy reveal">
+      <h2>New to Higher Ground?</h2>
+      <p>We're a praying and worshipping church with strong family values, where every person's gifts are discovered and released. Wherever you're coming from, you're welcome here.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="about.html">Learn about us</a><a class="btn btn-outline" href="contact.html">Contact us</a></div>
+    </div>
+  </div>
+</section>'''
 page('index.html', 'Home', home)
 
 # ---------------- ABOUT / STORY ----------------
@@ -386,7 +386,7 @@ involved = hero('Get involved', 'Find where you belong', 'A ministry for every s
 <section class="section light"><div class="wrap">
   <div class="sec-head reveal"><div><p class="kicker">Serve</p><h2>Departments</h2></div><p class="sec-note">Sixteen teams keep the house of God running.</p></div>
   <div class="dept-grid">{depts}</div>
-  <div class="join-cta"><div><h3>Ready to join a ministry or department?</h3><p>Tell us where you'd like to serve and we'll connect you with the leader.</p></div><a class="btn btn-ink" href="contact.html">Get in touch</a></div>
+  <div class="join-cta on-dark"><div><h3>Ready to join a ministry or department?</h3><p>Tell us where you'd like to serve and we'll connect you with the leader.</p></div><a class="btn btn-primary" href="contact.html">Get in touch</a></div>
 </div></section>'''
 page('get-involved.html', 'Get Involved', involved, 'Get Involved')
 
@@ -405,7 +405,7 @@ page('prayer.html', 'Prayer Request', prayer, 'Prayer')
 give = hero('Give', 'It is more blessed to give than to receive', 'Acts 20:35', 'img/worship-leader-bw.jpg') + f'''
 <section class="section"><div class="wrap give">
   <div class="give-card"><p class="kicker">Online donation</p><h2>Fast and secure online giving</h2><p>Support the work of the ministry through tithes, offerings and seeds.</p>
-  <a class="btn btn-gold lg" href="{GIVE}" target="_blank" rel="noopener">Donate now</a></div>
+  <a class="btn btn-primary lg" href="{GIVE}" target="_blank" rel="noopener">Donate now</a></div>
   <div class="give-alt"><h3>Other ways to give</h3><p>Give in person during any of our services, or contact the church office at <a href="tel:{PHONE}">{PHONE}</a>.</p></div>
 </div></section>'''
 page('give.html', 'Give', give, '')
