@@ -81,31 +81,31 @@
    "slug": "childrens-ministry",
    "name": "Children’s Ministry",
    "desc": "The Children’s ministry is assigned the task of raising godly children under the leadership of Pastor Ayo Olulana, who has an undying desire to prepare a people who will usher in the return of Our Savior and Lord Jesus Christ, having fully taken possessions of all that the Lord has paid for – sound health, good success, godly heritage, and eternal life. Our passion is to share God’s word in a way that kids will come to know, love, and serve him. Every child needs to hear God’s word, come to know him, develop a love and personal relationship with him, and learn to serve him.",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/05/HGA-min-children.jpg"
+   "img": "assets/img/min-children.jpg"
   },
   {
    "slug": "teenagers-ministry",
    "name": "Teenagers’ Ministry",
    "desc": "The “Upward Sisters’ Fellowship” of The Redeemed Christian Church of God, Higher Ground Assembly comprises female born again Christians of marriageable age who are working together to improve their knowledge of the word with the ultimate goal of producing steadfast Christian women. The vision of the women’s ministry is to remain on higher ground through constant and devoted study of God’s Word until Jesus Christ comes. This is borne from 2Timothy 2:15 which states: “Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.”",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/05/HGA-min-teen.jpg"
+   "img": "assets/img/min-teen.jpg"
   },
   {
    "slug": "mens-ministry",
    "name": "Men’s Ministry",
    "desc": "The purpose of Gideon Army Ministry is to foster a deep understanding in all men of how to fulfill their divine callings as priests and kings. Gideon Army aims to live a life of complete dominion through God’s grace and by following the exemplary model of Jesus Christ. This involves expressing Christ-like leadership at home, at work, in local communities, and globally. We firmly believe in the power of individual and collective prayer. Such prayer allows us to receive all the benefits God intends for us, including the ability to claim our full inheritance.",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/05/HGA-min-men.jpg"
+   "img": "assets/img/min-men.jpg"
   },
   {
    "slug": "womens-ministry",
    "name": "Women’s Ministry",
    "desc": "The “Upward Sisters’ Fellowship” of The Redeemed Christian Church of God, Higher Ground Assembly comprises female born again Christians of marriageable age who are working together to improve their knowledge of the word with the ultimate goal of producing steadfast Christian women. The vision of the women’s ministry is to remain on higher ground through constant and devoted study of God’s Word until Jesus Christ comes. This is borne from 2Timothy 2:15 which states: “Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.”",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/05/HGA-min-women.jpg"
+   "img": "assets/img/min-women.jpg"
   },
   {
    "slug": "reveille-ministry",
    "name": "Reveille Ministry",
    "desc": "Our Vision is to help young youths and young adult wake up and arise, by fostering growth in knowledge, acquiring Heavenly wisdom, Teaching core biblical principles, representing Christ in everything we do and to help Maximize potentials by fulfilling purpose.",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/05/HGA-min-Reveille.jpg"
+   "img": "assets/img/min-reveille.jpg"
   }
  ],
  "departments": [
@@ -113,97 +113,97 @@
    "slug": "higher-ground-assembly-choir",
    "name": "Reveille Department",
    "desc": "Reveille Department has the mandate to call down the Presence of God through Godly music, songs, melodies, hymns, and psalms. The distinguished Reveille Department and relentless Music Band have continued to take the congregation into the Presence of the Lord via praise and worship. This is our sole responsibility. The dedication of the HGA Choir to high musical standards and consistent musical leadership in worship requires a certain level of commitment from all of its members.",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/05/hga-reveille.jpg"
+   "img": "assets/img/dept-reveille.jpg"
   },
   {
    "slug": "evangelism-department",
    "name": "Evangelism Department",
    "desc": "This is the department that is responsible for fulfilling the command, “Go Ye.” It has people who are bent on de-populating the Kingdom of Hell. This department holds a monthly Evangelism Outing on every 3rd Saturday of the month. If you are driven by the very passion of God, please come join our department. Your labors will be heavily rewarded.",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/05/HGA-Evangelism.jpg"
+   "img": "assets/img/dept-evangelism.jpg"
   },
   {
    "slug": "men-of-david",
    "name": "Men of David",
    "desc": "This is the prayer group of the church. We believe God to pour upon His Church the Spirit of Prayer, Supplication and Thanksgiving so that every child, man or woman can experience Heaven on Earth in every area of life. After all, His Word boldly declares that God “rules in the affairs [kingdom] of men?” Daniel 4:32. We focus our objectives on changing our world into heavenly designed habitations through prayer, bringing the nations to submission before Christ, strengthening our leaders as Aaron and Hur in the battle front (RCCG worldwide), making prayer a passionate part of our lives, encouraging all people to put their trust in God, who is more than able to do all things when we reach to Him through prayer. We emphasize the power of prayer as a driving force in building a godly home and society, and champion the fire of revival through prayer in the Church.",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/05/HGA-mensdep.jpg"
+   "img": "assets/img/dept-men-of-david.jpg"
   },
   {
    "slug": "audio-visual-multimedia",
    "name": "Audio Visual/Multimedia",
    "desc": "The media ministry consists of three components: sound, audio and video production and they all work together to support the mission and ministries of the church using multimedia technology. We work together to spread the word of God by providing sound and video during services and events and capturing the sermon through the production of special presentations, CDs and DVDs.",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/05/hga-audiodept.jpg"
+   "img": "assets/img/dept-audio-visual.jpg"
   },
   {
    "slug": "the-ushering-department",
    "name": "The Ushering Department",
    "desc": "The ushering team of the Redeemed Christian church of God (Higher Ground Assembly) is committed to maintaining an atmosphere of order and reverence in the church environment and to ensure that everyone entering the church feels welcome and comfortable in the presence of the lord. In addition, we want to treat each person with respect in the most friendly and godly manner during and after the church services and to keep distraction to the minimum.",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/05/hga-usheringdept.jpg"
+   "img": "assets/img/dept-ushering.jpg"
   },
   {
    "slug": "kingdom-police-department",
    "name": "Kingdom Police Department",
    "desc": "Kingdom Police is HGA’s traffic department to ensure the safety of the members of the church and their properties. The department works effectively and diligently with God’s help to prevent loss of car or property while in the church premises. The able men of the department also ensure safe and organized traffic to minimize around the church’s environment.",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/05/hga-police-1.jpg"
+   "img": "assets/img/dept-kingdom-police.jpg"
   },
   {
    "slug": "sunday-school-department",
    "name": "Sunday School Department",
    "desc": "This department is solely responsible to teaching the Word during Sunday School Classes. We have a very vibrant group of men and women who have dedicated their lives to serving God’s people through the ministry of the Word. We are committed to creating in each heart an unquenchable desire for the Word of God.",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/05/HGA-SundaySchool.jpg"
+   "img": "assets/img/dept-sunday-school.jpg"
   },
   {
    "slug": "publication-department",
    "name": "Publication Department",
    "desc": "This arm of the Church was created to make known the mystery of the Godhead to all people of the world through the printed medium. Its role in the global evangelization of the unsaved can only be fully realized at the entrance of the Son of Light. We are passionate about the return of our Savior and Lord, Jesus Christ. If you share this same passion and you want to be a part of us, please feel free to do so.",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/05/HGA-publication.jpg"
+   "img": "assets/img/dept-publication.jpg"
   },
   {
    "slug": "the-finance-department",
    "name": "The Finance Department",
    "desc": "The finance department works with the leadership of the church and the church appointed CPA to prepare an annual budget and financial statement to highlight the church expenditures and at the end of the fiscal year, an annual audit report is prepared by a certified auditor to make sure God’s money is properly accounted for.",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/05/HGA-finance.jpg"
+   "img": "assets/img/dept-finance.jpg"
   },
   {
    "slug": "the-protocol-department",
    "name": "The Protocol Department",
    "desc": "This Protocol department functions in the church by serving as “batmen” to Pastors, Ministers and anointed Men and Women of the God. The department spiritually and strategically carry the responsibility of relieving Ministers of God of unnecessary burdens, or distractions, so as to enable them concentrate on more important spiritual matters. We try to maintain reverence and orderliness in the House of the Lord. We train for our physical responsibilities and pray on our spiritual responsibilities.",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/05/hga-protocoldept.jpg"
+   "img": "assets/img/dept-protocol.jpg"
   },
   {
    "slug": "transportation-department",
    "name": "Transportation Department",
    "desc": "The transportation department has the major responsibility in the church to provide transportation for people to come to Church and worship the Eternal Deliverer of all men. Our desire to offer this service in such a manner that people will feel privilege to “ride” vehicles with us as we travel to and from God’s Presence. We can boast of people who are filled with the Spirit of Excellency and Integrity, who offer themselves freely and courteously.",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/05/HGA-transportaion.jpg"
+   "img": "assets/img/dept-transportation.jpg"
   },
   {
    "slug": "the-community-outreach-department",
    "name": "The Community Outreach Department",
    "desc": "The Community Outreach Department of The Redeemed Christian Church of God, Higher Ground Assembly, is dedicated to embodying the love of Christ by serving and uplifting our community. Our mission is to be a beacon of hope, sharing God’s love by addressing the needs of the marginalized and fostering unity and transformation within our community.",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/09/hga-outreachdept.jpg"
+   "img": "assets/img/dept-outreach.jpg"
   },
   {
    "slug": "the-welcoming-department",
    "name": "The Welcoming Department",
    "desc": "We create a warm, inviting and nurturing environment for everyone who enters our church for the first time, welcoming them with genuine kindness, and making them feel valued and at home. We aim to encourage meaningful connection and spiritual growth as they walk in the unique journey of faith .",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/09/hga-welcoming.jpg"
+   "img": "assets/img/dept-welcoming.jpg"
   },
   {
    "slug": "childrens-church",
    "name": "Children’s Church",
    "desc": "The Children’s Center inspires young children with distinctive desires to reach their full potential. Our mission is to teach Jesus to children as the only way, truth, and life. Training them in the way they should go so when they are old, they will not depart. We connect with parents, family members, and the church body in urging a deep-rooted need to love Christ, stay with Him, and direct other children to Christ by exhibiting true biblical Christian culture and virtues as exemplary believers. Our Bible Text is taken from Proverbs 22:6, “Train up a child in the way he should go and when he is old, he will not depart from it.” Colossians 1:10 “That ye might walk worthy of the Lord unto all pleasing, being fruitful in every good work, and increasing in knowledge of God.”",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/09/hga-childrensdept2.jpg"
+   "img": "assets/img/dept-childrens-church.jpg"
   },
   {
    "slug": "drama-department",
    "name": "Drama Department",
    "desc": "• As drama ministers, we are dedicated to preparing the hearts of the congregation to worship and hear biblical truths. • We focus on populating the kingdom of God and depopulating the kingdom of darkness through spirit-filled ministrations. • We also have the duty of constantly reminding the congregation about rapture and the need to always be alert and prepared for it.",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/09/ha-dramadept.jpg"
+   "img": "assets/img/dept-drama.jpg"
   },
   {
    "slug": "higher-ground-assembly-choir-2",
    "name": "Higher Ground Assembly Choir",
    "desc": "Higher Ground Assembly Choir has the mandate to call down the Presence of God through godly music, songs, melodies, hymns, and psalms. The distinguished Higher Ground Assembly Choir and relentless Music Band have continued to take the congregation into the Presence of the Lord via praise and worship. This is our sole responsibility. The dedication of the HGA Choir to high musical standards and consistent musical leadership in worship requires a certain level of commitment from all its members.",
-   "img": "https://rccghigherground.org/wp-content/uploads/2024/09/hga-choirdept.jpg"
+   "img": "assets/img/dept-choir.jpg"
   }
  ],
  "messages": [

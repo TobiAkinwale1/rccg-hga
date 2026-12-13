@@ -20,13 +20,21 @@
   });
   document.addEventListener('click', function () { $$('.has-sub.open').forEach(function (o) { o.classList.remove('open'); }); });
 
-  /* ---------- forms: sent by email through FormSubmit (endpoint set in build.py, FORM_EMAIL) ---------- */
+  /* ---------- forms: emailed through FormSubmit. The address lives in assets/forms.js, not in the page. ---------- */
+  function formEndpoint() {
+    var cfg = window.HGA_FORMS || {};
+    var alias = String(cfg.alias || '').trim().replace(/^https?:\/\/formsubmit\.co\/(?:ajax\/)?/i, '').replace(/\/+$/, '');
+    var email = String(cfg.email || '').trim();
+    if (alias && alias.indexOf('@') === -1 && alias.indexOf(' ') === -1) return 'https://formsubmit.co/ajax/' + alias;
+    if (email.indexOf('@') !== -1 && email.indexOf(' ') === -1) return 'https://formsubmit.co/ajax/' + email;
+    return '';
+  }
   $$('form[data-static-form]').forEach(function (f) {
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var s = f.querySelector('.form-status'), btn = f.querySelector('button[type=submit]');
       var say = function (msg, kind) { if (s) { s.textContent = msg; s.dataset.kind = kind || ''; } };
-      var endpoint = f.dataset.endpoint;
+      var endpoint = formEndpoint();
       if (!endpoint) { say('This form isn\'t connected yet. Please call the church office at 410-944-3323.', 'error'); return; }
       var data = {};
       new FormData(f).forEach(function (v, k) { data[k] = v; });
