@@ -4,7 +4,6 @@ C = json.load(open('content.json'))
 OUT = 'site'
 shutil.rmtree(OUT, ignore_errors=True)
 os.makedirs(OUT, exist_ok=True)
-U = 'https://rccghigherground.org/wp-content/uploads/'
 LOGO = 'assets/img/logo-mark.png'        # winged HGA emblem (header)
 LOGO_FULL = 'assets/img/logo-full.png'   # emblem + 'Higher Ground Assembly · Baltimore' (footer)
 # --bg images are read inside assets/style.css, so local paths are relative to assets/ (img/...), not to the page
@@ -13,11 +12,9 @@ ADDR = '2021 Lord Baltimore Drive, Windsor Mill, MD 21244'
 PHONE = '410-944-3323'
 FAX = '410-944-3324'
 GIVE = 'https://higher.vomoz.net/higher/vxqgive/'
-# Prayer and Contact forms are emailed through FormSubmit (formsubmit.co, no account needed).
-# Set the inbox here. The first message sends a one-time activation email to it; after activating,
-# FormSubmit gives a random alias (e.g. 'a1b2c3...') that can replace the address so it isn't visible in the page code.
-FORM_EMAIL = 'admin@rccghigherground.org'
-FORM_ENDPOINT = f'https://formsubmit.co/ajax/{FORM_EMAIL}' if FORM_EMAIL else ''
+# Contact and Prayer post through FormSubmit. The inbox and the optional random
+# alias live in ../assets/forms.js, which is loaded before site.js. The pages
+# do not embed the address. See site/README.md ("Forms") for what the owner pastes in.
 FB = 'https://www.facebook.com/HigherGroundAssemblyBaltimore/'
 YT = 'https://www.youtube.com/channel/UCnZIMNOOp8fYKGvZ20CaFwA/videos'
 IG = 'https://www.instagram.com/rccg_hga/'
@@ -171,6 +168,7 @@ def page(fn, title, content, active='', desc='RCCG Higher Ground Assembly, Balti
     <span>A parish of the Redeemed Christian Church of God</span>
   </div>
 </footer>
+<script src="{r}assets/forms.js"></script>
 <script src="{r}assets/site.js"></script>
 </body>
 </html>'''
@@ -204,7 +202,7 @@ def form(fields, button, note='', subject='Website message', thanks='Thank you �
     hidden = (f'<input type="hidden" name="_subject" value="{e(subject)} · Higher Ground website">'
               '<input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">'
               '<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">')
-    return f'''<form class="form" data-static-form data-endpoint="{FORM_ENDPOINT}" data-thanks="{e(thanks)}">{hidden}
+    return f'''<form class="form" data-static-form data-thanks="{e(thanks)}">{hidden}
   {''.join(f)}
   <div class="full form-foot"><button class="btn btn-primary" type="submit">{button}</button><p class="form-status" role="status"></p></div>
   {f'<p class="full form-note">{note}</p>' if note else ''}
@@ -246,8 +244,8 @@ home = f'''
 <section class="section soft">
   <div class="wrap pastors-teaser reveal">
     <div class="pt-photos">
-      <img src="{U}2024/10/Pastor.jpg" alt="Pastor Ayoola Olulana" loading="lazy">
-      <img src="{U}2024/10/Pastor-Remi.jpg" alt="Pastor Remi Olulana" loading="lazy">
+      <img src="assets/img/pastor-ayo-olulana.jpg" alt="Pastor Ayoola Olulana" loading="lazy">
+      <img src="assets/img/pastor-remi-olulana.jpg" alt="Pastor Remi Olulana" loading="lazy">
     </div>
     <div>
       <p class="kicker">Our pastors</p>
@@ -312,11 +310,11 @@ P = C['pastors']
 pastors = hero('Our pastors', 'Shepherds of Higher Ground') + f'''
 <section class="section"><div class="wrap">
   <article class="pastor">
-    <img src="{U}2024/10/Pastor.jpg" alt="Pastor Ayoola Olulana" loading="lazy">
+    <img src="assets/img/pastor-ayo-olulana.jpg" alt="Pastor Ayoola Olulana" loading="lazy">
     <div class="prose"><p class="kicker">Senior &amp; Resident Pastor</p><h2>Pastor Ayoola Olulana</h2>{paras(P[:7])}{ig_handle("pastorayoolaolulana")}</div>
   </article>
   <article class="pastor rev">
-    <img src="{U}2024/10/Pastor-Remi.jpg" alt="Pastor Remi Olulana" loading="lazy">
+    <img src="assets/img/pastor-remi-olulana.jpg" alt="Pastor Remi Olulana" loading="lazy">
     <div class="prose"><p class="kicker">Co-Pastor</p><h2>Pastor Remi Olulana</h2>{paras(P[7:])}{ig_handle("pastoroluremiolulana")}</div>
   </article>
 </div></section>'''
@@ -378,8 +376,58 @@ DEPT_BLURB = {
  'drama-department': 'Tells God\'s story on stage.',
  'higher-ground-assembly-choir-2': 'Leads worship in songs, hymns and psalms.',
 }
+DEPT_ALT = {
+ 'higher-ground-assembly-choir': 'Reveille singers leading worship on stage',
+ 'evangelism-department': 'Hands passing a Bible',
+ 'men-of-david': 'Three people standing together at sunset',
+ 'audio-visual-multimedia': 'Audio visual team at a sound board with headsets',
+ 'the-ushering-department': 'The ushering team in formal dress',
+ 'kingdom-police-department': 'Three members of the Kingdom Police team',
+ 'sunday-school-department': 'Sunday School written among classroom supplies',
+ 'publication-department': 'A stack of magazines and printed publications',
+ 'the-finance-department': 'Charts and a pencil on financial reports',
+ 'the-protocol-department': "The protocol team outside the pastor's office",
+ 'transportation-department': 'A row of cars ready for church transportation',
+ 'the-community-outreach-department': 'The community outreach team in matching shirts outdoors',
+ 'the-welcoming-department': 'The welcoming team gathered around a table',
+ 'childrens-church': "Children seated together in Children's Church",
+ 'drama-department': 'The drama team posing on stage',
+ 'higher-ground-assembly-choir-2': 'The Higher Ground Assembly choir posing together',
+}
+# Original WordPress upload names -> files in assets/img/. A rebuild still
+# localizes these if content.json is regenerated with the old remote URLs.
+LOCAL_UPLOADS = {
+ 'hga-reveille.jpg': 'assets/img/dept-reveille.jpg',
+ 'hga-evangelism.jpg': 'assets/img/dept-evangelism.jpg',
+ 'hga-mensdep.jpg': 'assets/img/dept-men-of-david.jpg',
+ 'hga-audiodept.jpg': 'assets/img/dept-audio-visual.jpg',
+ 'hga-usheringdept.jpg': 'assets/img/dept-ushering.jpg',
+ 'hga-police-1.jpg': 'assets/img/dept-kingdom-police.jpg',
+ 'hga-sundayschool.jpg': 'assets/img/dept-sunday-school.jpg',
+ 'hga-publication.jpg': 'assets/img/dept-publication.jpg',
+ 'hga-finance.jpg': 'assets/img/dept-finance.jpg',
+ 'hga-protocoldept.jpg': 'assets/img/dept-protocol.jpg',
+ 'hga-transportaion.jpg': 'assets/img/dept-transportation.jpg',
+ 'hga-outreachdept.jpg': 'assets/img/dept-outreach.jpg',
+ 'hga-welcoming.jpg': 'assets/img/dept-welcoming.jpg',
+ 'hga-childrensdept2.jpg': 'assets/img/dept-childrens-church.jpg',
+ 'ha-dramadept.jpg': 'assets/img/dept-drama.jpg',
+ 'hga-choirdept.jpg': 'assets/img/dept-choir.jpg',
+ 'pastor.jpg': 'assets/img/pastor-ayo-olulana.jpg',
+ 'pastor-remi.jpg': 'assets/img/pastor-remi-olulana.jpg',
+ 'hga-min-children.jpg': 'assets/img/min-children.jpg',
+ 'hga-min-teen.jpg': 'assets/img/min-teen.jpg',
+ 'hga-min-men.jpg': 'assets/img/min-men.jpg',
+ 'hga-min-women.jpg': 'assets/img/min-women.jpg',
+ 'hga-min-reveille.jpg': 'assets/img/min-reveille.jpg',
+}
+def local_upload(url):
+    if not url: return ''
+    if str(url).startswith('assets/'): return url
+    name = str(url).rstrip('/').split('/')[-1].split('?')[0].lower()
+    return LOCAL_UPLOADS.get(name, url)
 mins = ''.join(f'''<article class="min-tile" id="{m['slug']}"><span class="min-tag">{MIN_BLURB[m['slug']][0]}</span><h3>{e(m['name'])}</h3><p>{MIN_BLURB[m['slug']][1]}</p></article>''' for m in C['ministries'])
-depts = ''.join(f'''<article class="dept-tile" id="{m['slug']}"><img src="{m['img']}" alt="" loading="lazy"><div><h3>{e(m['name']).replace('/', ' / ')}</h3><p>{DEPT_BLURB[m['slug']]}</p></div></article>''' for m in C['departments'])
+depts = ''.join(f'''<article class="dept-tile" id="{m['slug']}"><img src="{local_upload(m['img'])}" alt="{e(DEPT_ALT.get(m['slug'], m['name']))}" loading="lazy"><div><h3>{e(m['name']).replace('/', ' / ')}</h3><p>{DEPT_BLURB[m['slug']]}</p></div></article>''' for m in C['departments'])
 involved = hero('Get involved', 'Find where you belong', 'A ministry for every stage of life, and sixteen departments where you can serve with your gifts.', 'img/outreach-team.jpg') + f'''
 <section class="section"><div class="wrap">
   <div class="sec-head reveal"><div><p class="kicker">Belong</p><h2>Ministries</h2></div><p class="sec-note">Every age and season has a home at Higher Ground.</p></div>
@@ -427,5 +475,8 @@ page('contact.html', 'Contact', contact, 'Contact')
 os.makedirs(OUT + '/assets', exist_ok=True)
 shutil.copy('style.css', OUT + '/assets/style.css')
 shutil.copy('site.js', OUT + '/assets/site.js')
+# The published config is site/assets/forms.js. Copy it so a regenerated tree
+# uses the same alias/email and does not put the address back into the HTML.
+shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'forms.js'), OUT + '/assets/forms.js')
 shutil.copytree('img', OUT + '/assets/img', dirs_exist_ok=True)
 print(sorted(os.listdir(OUT)))
