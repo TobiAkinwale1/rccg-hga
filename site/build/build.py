@@ -84,6 +84,7 @@ def page(fn, title, content, active='', desc='RCCG Higher Ground Assembly, Balti
     nav = ''.join(items)
     # every photo in the page body gets the shared purple tint (header/footer logos are outside `content`)
     content = re.sub(r'(<img\b[^>]*>)', r'<span class="pmask">\1</span>', content)
+    content = re.sub(r'(<section class="(?:hero|page-hero)\b[^"]*">)', r'\1' + GLOW, content)
     doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -96,10 +97,12 @@ def page(fn, title, content, active='', desc='RCCG Higher Ground Assembly, Balti
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}assets/style.css">
+<script>try{{if(sessionStorage.getItem('hga-pt'))document.documentElement.classList.add('pt-in')}}catch(e){{}}</script>
 </head>
 <body>
 <svg class="sr-only" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><filter id="hga-grade" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0.88"/><feComponentTransfer><feFuncR type="table" tableValues="0.025 1"/><feFuncG type="table" tableValues="0.005 0.985"/><feFuncB type="table" tableValues="0.065 1"/></feComponentTransfer></filter></svg>
 <a class="skip" href="#main">Skip to content</a>
+<div class="pt-panel" aria-hidden="true"></div>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="{r}index.html" aria-label="RCCG Higher Ground Assembly home">
@@ -176,6 +179,8 @@ def page(fn, title, content, active='', desc='RCCG Higher Ground Assembly, Balti
 </html>'''
     path = os.path.join(OUT, fn)
     open(path, 'w').write(doc)
+
+GLOW = '<div class="hero-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>'
 
 def hero(kicker, title, sub='', img=None):
     # kicker kept in the signature for the callers, but no longer shown (calmer heroes)

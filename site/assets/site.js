@@ -92,3 +92,139 @@
     revealEls.forEach(function (el) { el.classList.add('in'); });
   }
 })();
+
+/* ---------- motion layer (middle path) ---------- */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var root = document.documentElement;
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var panel = document.querySelector('.pt-panel');
+
+  try { sessionStorage.removeItem('hga-pt'); } catch (e) {}
+
+  if (reduce) { root.classList.remove('pt-in'); return; }
+
+  /* --- headline words rise out of a mask --- */
+  function split(el) {
+    var i = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'), wi = document.createElement('span');
+            w.className = 'w'; wi.className = 'wi'; wi.style.setProperty('--i', i++); wi.textContent = part;
+            w.appendChild(wi); frag.appendChild(w);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') { walk(n); }
+      });
+    })(el);
+    el.classList.add('wsplit');
+  }
+  var heroHeads = $$('.hero h1, .page-hero h1');
+  var heads = $$('.band h2, .center-head h2, .sec-head h2');
+  heroHeads.concat(heads).forEach(split);
+  var heroCopy = $$('.hero-copy');
+  heroCopy.forEach(function (c) { c.classList.add('hc'); });
+
+  /* --- photos wipe up into view --- */
+  var masks = $$('.pmask');
+  masks.forEach(function (m) { m.classList.add('m'); });
+
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -10% 0px' });
+
+  /* the hero plays (and scroll reveals start) as soon as the page or the transition panel clears */
+  var played = false;
+  function playHero() {
+    if (played) return; played = true;
+    heroHeads.concat(heroCopy).forEach(function (el) { el.classList.add('in'); });
+    heads.concat(masks).forEach(function (el) { io.observe(el); });
+  }
+
+  /* --- page transitions --- */
+  function reveal() {
+    if (!panel) { playHero(); return; }
+    if (root.classList.contains('pt-in')) {
+      requestAnimationFrame(function () {
+        panel.classList.add('out');
+        root.classList.remove('pt-in');
+        setTimeout(playHero, 260);
+        panel.addEventListener('transitionend', function done() {
+          panel.removeEventListener('transitionend', done);
+          panel.classList.remove('out');
+        });
+      });
+    } else {
+      requestAnimationFrame(playHero);
+    }
+  }
+  reveal();
+
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && panel) { panel.classList.remove('cover', 'out'); root.classList.remove('pt-in'); }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!panel || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target || a.hasAttribute('download')) return;
+    var url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !/(\.html|\/)$/.test(url.pathname)) return;
+    if (url.pathname === location.pathname && url.search === location.search) return; /* same page / #anchor */
+    e.preventDefault();
+    try { sessionStorage.setItem('hga-pt', '1'); } catch (err) {}
+    panel.classList.add('cover');
+    setTimeout(function () { location.href = url.href; }, 560);
+  });
+
+  /* --- hero glow leans toward the mouse --- */
+  if (fine) {
+    $$('.hero, .page-hero').forEach(function (h) {
+      var glow = h.querySelector('.hero-glow');
+      if (!glow) return;
+      h.addEventListener('mousemove', function (e) {
+        var r = h.getBoundingClientRect();
+        glow.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+        glow.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+      });
+      h.addEventListener('mouseleave', function () { glow.style.setProperty('--mx', 0); glow.style.setProperty('--my', 0); });
+    });
+  }
+
+  /* --- weighted smooth scrolling (mouse/trackpad on desktop only) --- */
+  if (fine) {
+    var target = window.scrollY, cur = target, running = false;
+    var maxY = function () { return root.scrollHeight - window.innerHeight; };
+    var innerScroller = function (el) {
+      for (; el && el.nodeType === 1 && el !== document.body && el !== root; el = el.parentElement) {
+        var oy = getComputedStyle(el).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight) return true;
+      }
+      return false;
+    };
+    var step = function () {
+      cur += (target - cur) * 0.1;
+      if (Math.abs(target - cur) < 0.5) { cur = target; running = false; }
+      window.scrollTo({ top: cur, behavior: 'instant' });
+      if (running) requestAnimationFrame(step);
+    };
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY) || innerScroller(e.target)) return;
+      e.preventDefault();
+      var d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1);
+      if (!running) { target = cur = window.scrollY; }
+      target = Math.max(0, Math.min(maxY(), target + d));
+      if (!running) { running = true; requestAnimationFrame(step); }
+    }, { passive: false });
+    /* keyboard, scrollbar or anchor jumps take over from the glide */
+    ['keydown', 'mousedown', 'touchstart'].forEach(function (t) {
+      window.addEventListener(t, function () { running = false; }, { passive: true });
+    });
+  }
+})();

@@ -10,10 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<script>try{if(sessionStorage.getItem('hga-pt'))document.documentElement.classList.add('pt-in')}catch(e){}</script>
 </head>
 <body>
 <svg class="sr-only" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><filter id="hga-grade" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0.88"/><feComponentTransfer><feFuncR type="table" tableValues="0.025 1"/><feFuncG type="table" tableValues="0.005 0.985"/><feFuncB type="table" tableValues="0.065 1"/></feComponentTransfer></filter></svg>
 <a class="skip" href="#main">Skip to content</a>
+<div class="pt-panel" aria-hidden="true"></div>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="RCCG Higher Ground Assembly home">
@@ -27,7 +29,7 @@
   </div>
 </header>
 <main id="main">
-<section class="page-hero has-img on-dark"><div class="wrap hero-grid"><div class="hero-copy"><h1>We would be honoured to pray with you</h1><p class="lede">Share your request and our prayer team will stand with you in faith.</p></div><figure class="hero-photo"><span class="pmask"><img src="assets/img/prayer-hand.jpg" alt="" fetchpriority="high"></span></figure></div></section>
+<section class="page-hero has-img on-dark"><div class="hero-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div><div class="wrap hero-grid"><div class="hero-copy"><h1>We would be honoured to pray with you</h1><p class="lede">Share your request and our prayer team will stand with you in faith.</p></div><figure class="hero-photo"><span class="pmask"><img src="assets/img/prayer-hand.jpg" alt="" fetchpriority="high"></span></figure></div></section>
 <section class="section"><div class="wrap form-wrap narrow"><form class="form" data-static-form data-endpoint="https://formsubmit.co/ajax/admin@rccghigherground.org" data-thanks="Thank you — we received your prayer request and will be praying with you."><input type="hidden" name="_subject" value="Prayer request · Higher Ground website"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label><span>Name <span aria-hidden="true">*</span></span><input type="text" name="name" required></label><label><span>Email <span aria-hidden="true">*</span></span><input type="email" name="email" required></label><label><span>Phone</span><input type="tel" name="phone"></label><label class="full"><span>Prayer request <span aria-hidden="true">*</span></span><textarea name="request" rows="5" required></textarea></label>
   <div class="full form-foot"><button class="btn btn-primary" type="submit">Send prayer request</button><p class="form-status" role="status"></p></div>
